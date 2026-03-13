@@ -1,0 +1,57 @@
+import datetime  
+import math      
+
+data_mahasiswa = []
+
+def tambah_mahasiswa():
+    nama = input("Masukkan nama mahasiswa: ")
+    nilai = []
+    for i in range(3):
+        skor = float(input(f"Masukkan nilai ujian ke-{i+1}: "))
+        nilai.append(skor)
+        
+    rata_rata = sum(nilai) / len(nilai)
+    rata_rata_bulat = math.ceil(rata_rata) 
+    waktu_input = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    
+    mahasiswa = {
+        "nama": nama,
+        "nilai": nilai,
+        "rata_rata": rata_rata_bulat,
+        "waktu_input": waktu_input
+    }
+    data_mahasiswa.append(mahasiswa)
+    print("✅ Data berhasil ditambahkan!\n")
+
+def tampilkan_data():
+    if len(data_mahasiswa) == 0:
+        print("⚠️ Belum ada data mahasiswa yang dimasukkan.\n")
+    else:
+        print("=== Data Mahasiswa ===")
+        for mhs in data_mahasiswa:
+            print(f"Nama        : {mhs['nama']}")
+            print(f"Daftar Nilai: {mhs['nilai']}")
+            print(f"Rata-rata   : {mhs['rata_rata']} (Dibulatkan)")
+            print(f"Waktu Input : {mhs['waktu_input']}")
+            print("-" * 25)
+        print()
+
+print("Selamat datang di Aplikasi Pendataan Nilai")
+while True:
+    print("Menu Program:")
+    print("1. Tambah Data Mahasiswa")
+    print("2. Tampilkan Data")
+    print("3. Keluar")
+    
+    pilihan = input("Pilih menu (1/2/3): ")
+    print()
+    
+    if pilihan == '1':
+        tambah_mahasiswa()
+    elif pilihan == '2':
+        tampilkan_data()
+    elif pilihan == '3':
+        print("Terima kasih telah menggunakan program ini!")
+        break
+    else:
+        print("Pilihan tidak valid, silakan coba lagi.\n")
